@@ -1,0 +1,8 @@
+# Bildene i assets/img/ lages av scripts/lag-bilder.py og har bredden i filnavnet.
+# Et endret bilde skal ha nytt filnavn, derfor kan de lagres i nettleseren i ett år.
+/assets/img/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

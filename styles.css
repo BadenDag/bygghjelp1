@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap");
-
 :root {
   --header-bg: #faf8f5;
   --sand: #eceae6;
@@ -893,4 +891,23 @@ main {
 
 .footer-areas a:hover {
   color: var(--green);
+}
+
+/* Kontaktknapper (kontaktsiden): telefon og e-post som store trykkflater */
+
+.btn-contact {
+  gap: 0.625rem;
+  min-height: 3.25rem;
+  min-width: 16rem;
+  padding: 0.875rem 1.5rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.btn-contact svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
 }

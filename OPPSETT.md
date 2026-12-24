@@ -5,7 +5,7 @@ Varig, praktisk dokumentasjon for hvordan nettsiden er satt opp. Kan brukes som 
 **Repo:** [BadenDag/bygghjelp1](https://github.com/BadenDag/bygghjelp1)  
 **Lokal mappe:** `~/Documents/Nettside filer/bygghjelp1.no`  
 **Domene:** `bygghjelp1.no`  
-**Sist oppdatert:** september 2026
+**Sist oppdatert:** desember 2026
 
 ---
 
@@ -138,6 +138,16 @@ Nye norske domener kan midlertidig vise f.eks. «robots.txt unreachable» i Sear
 curl -sI https://bygghjelp1.no/robots.txt
 curl -sI https://bygghjelp1.no/sitemap.xml
 ```
+
+---
+
+## 7b. Bilder, fonter og hurtiglager (desember 2026)
+
+- **Originalbilder** ligger i `assets/external/`. Sidene bruker lette kopier i `assets/img/` (flere bredder per bilde, sRGB, JPEG). Nettleseren velger bredde selv via `srcset` og `sizes`.
+- **Nytt bilde:** legg originalen i `assets/external/`, skriv `<img src="assets/external/navn.jpg" alt="...">` i HTML-en, og kjør `python3 scripts/lag-bilder.py` fra rota (krever Pillow). Skriptet lager kopiene og skriver om taggen. Bilder under første skjerm får `loading="lazy"`.
+- **Endret bilde = nytt filnavn.** `_headers` gir `assets/img/*` ett års hurtiglager i nettleseren.
+- **Fonter** (Playfair Display og Inter) lastes med `<link>` i `<head>` på hver side, ikke med `@import` i `styles.css`.
+- **Før retting 24.12.2026:** forsiden veide 9,9 MB og referansesiden 17 MB. Etter: under 2 MB.
 
 ---
 
