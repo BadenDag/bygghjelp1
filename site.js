@@ -38,4 +38,32 @@
       link.setAttribute("aria-current", "page");
     }
   });
+
+  // Kontaktskjema: sendes til Netlify Forms uten å forlate siden
+  const contactForm = document.querySelector("[data-contact-form]");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const status = contactForm.querySelector("[data-form-status]");
+      const button = contactForm.querySelector("button[type=submit]");
+      button.disabled = true;
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(contactForm)).toString(),
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error(String(response.status));
+          contactForm.reset();
+          status.textContent = "Takk. Meldingen er sendt, og vi tar kontakt.";
+        })
+        .catch(function () {
+          status.textContent = "Meldingen ble ikke sendt. Ring 909 74 860 eller skriv til post@bygghjelp1.no.";
+        })
+        .finally(function () {
+          button.disabled = false;
+          status.hidden = false;
+        });
+    });
+  }
 })();

@@ -18,7 +18,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body class="page-shell">
     <header class="site-header">
@@ -92,6 +92,23 @@
           </div>
         </div>
       </section>
+      <section class="content-section" id="skjema">
+        <div class="container-narrow">
+          <h2 class="section-title text-center">Skriv til oss</h2>
+          <form class="contact-form" name="kontakt" method="POST" action="/kontakt" data-netlify="true" netlify-honeypot="bot-field" data-contact-form>
+            <input type="hidden" name="form-name" value="kontakt" />
+            <p class="contact-form-trap"><label>Ikke fyll ut: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+            <label for="kf-navn">Navn</label>
+            <input id="kf-navn" name="navn" type="text" autocomplete="name" required />
+            <label for="kf-kontakt">E-post eller telefon</label>
+            <input id="kf-kontakt" name="kontakt" type="text" required />
+            <label for="kf-melding">Hva gjelder det?</label>
+            <textarea id="kf-melding" name="melding" rows="5" required></textarea>
+            <button class="btn btn-primary btn-contact" type="submit">Send</button>
+            <p class="contact-form-status" data-form-status role="status" hidden></p>
+          </form>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -110,6 +127,6 @@
       </div>
     </footer>
 
-    <script src="site.js?v=3"></script>
+    <script src="site.js?v=4"></script>
   </body>
 </html>
