@@ -1,2 +1,6 @@
 # Samle alt på hoveddomenet (unngå duplikatsider i Google)
 https://bygghjelp1.netlify.app/* https://bygghjelp1.no/:splat 301!
+
+# Interne filer i repoet skal ikke leveres som nettsider
+/OPPSETT.md   /   301!
+/scripts/*    /   301!

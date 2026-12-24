@@ -151,6 +151,13 @@ curl -sI https://bygghjelp1.no/sitemap.xml
 
 ---
 
+**Tillegg 24.12 (runde 2):**
+- `site.js` markerer menylenken for siden man står på. Netlify leverer sidene uten `.html`, så sidenavnet sammenlignes uten endelse.
+- Menyknappen bytter navn mellom «Åpne meny» og «Lukk meny» for skjermlesere.
+- Lenkene og «Til toppen» i bunnteksten har større trykkflate på telefon.
+- `_headers`: `X-Frame-Options` og `Permissions-Policy` i tillegg til de to fra før.
+- `_redirects`: `/OPPSETT.md` og `/scripts/*` sendes til forsiden, så filer som bare hører hjemme i repoet ikke leveres som nettsider.
+
 ## 8. Steg-for-steg checklist (ny side / nytt domene)
 
 Bytt `dittdomene.no` og `ditt-repo` gjennomgående.

@@ -9,6 +9,7 @@
     toggle.addEventListener("click", function () {
       mobileMenuOpen = mobileNav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(mobileMenuOpen));
+      toggle.setAttribute("aria-label", mobileMenuOpen ? "Lukk meny" : "Åpne meny");
       if (iconOpen && iconClose) {
         iconOpen.toggleAttribute("hidden", mobileMenuOpen);
         iconClose.toggleAttribute("hidden", !mobileMenuOpen);
@@ -22,13 +23,19 @@
     });
   });
 
-  const currentPage = window.location.pathname.split("/").pop() || "index.html";
-  const normalizedPage = currentPage === "" ? "index.html" : currentPage;
+  // Netlify leverer sidene uten .html (/tjenester), lokalt heter de tjenester.html.
+  // Sammenlign derfor sidenavnet uten endelse, ellers blir ingen menylenke markert.
+  function pageName(path) {
+    const last = path.split("#")[0].split("?")[0].replace(/\/+$/, "").split("/").pop() || "index";
+    return last.replace(/\.html$/, "") || "index";
+  }
+
+  const currentPage = pageName(window.location.pathname);
 
   document.querySelectorAll("[data-nav-link]").forEach(function (link) {
-    const href = link.getAttribute("href");
-    if (href === normalizedPage) {
+    if (pageName(link.getAttribute("href") || "") === currentPage) {
       link.classList.add("is-active");
+      link.setAttribute("aria-current", "page");
     }
   });
 })();
